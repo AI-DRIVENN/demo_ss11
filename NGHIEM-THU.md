@@ -87,15 +87,3 @@ Invoke-RestMethod -Method Post -Uri http://localhost:3000/bookings/1/cancel
 
 # AC-07: Hủy lịch không tồn tại -> mong đợi HTTP 404
 try { Invoke-RestMethod -Method Post -Uri http://localhost:3000/bookings/999/cancel } catch { $_.Exception.Response.StatusCode.value__ }
-```
-
----
-
-## 5. Hạng mục ngoài phạm vi / tồn đọng đề xuất làm tiếp
-
-- [ ] Chưa kiểm tra `start >= end` khi đặt lịch.
-- [ ] Chưa chặn hủy lịch đã bắt đầu hoặc đã qua giờ.
-- [ ] Chưa xử lý lỗi JSON không hợp lệ / thiếu trường `room`, `date`, `start`, `end`.
-- [ ] Chưa bổ sung test tự động cho các mục **AC-05** đến **AC-10**.
-- [ ] Chưa có file khởi chạy riêng (`src/server.js`) và script `start` trong `package.json`.
-- [ ] Dữ liệu hiện chỉ lưu trong bộ nhớ (`const bookings = []`), mất khi tắt server.
